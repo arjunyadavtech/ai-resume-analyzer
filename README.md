@@ -1,40 +1,122 @@
-<<<<<<< HEAD
-# ai-resume-analyzer
-=======
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 ResumeMind — AI Resume Analyzer
 
-## Getting Started
+**ResumeMind** is an AI-powered resume analysis system that simulates how Applicant Tracking Systems (ATS) evaluate candidates.
 
-First, run the development server:
+It scores resumes, detects skill gaps against job descriptions, and generates actionable AI-driven improvements to increase interview conversion rates.
+
+---
+
+## 🔍 Problem
+
+Most resumes are rejected before reaching a recruiter due to ATS filtering.
+
+Key failure points:
+- Poor keyword alignment  
+- Missing relevant skills  
+- Weak impact statements  
+- Inconsistent structure  
+
+ResumeMind reverse-engineers this process and provides a **data-backed optimization strategy**.
+
+---
+
+## ⚡ Features
+
+- **ATS Score Engine**  
+  Quantifies resume quality using structured scoring logic
+
+- **Skill Gap Detection**  
+  Compares resume with job descriptions to identify missing and matched skills
+
+- **AI Rewrite Suggestions**  
+  Uses Google Gemini to improve bullet points and add measurable impact
+
+- **Resume Parsing**  
+  Supports:
+  - PDF (`pdf2json`)
+  - DOCX (`mammoth`)
+
+- **Hybrid Processing**  
+  Client-side validation + server-side AI and scoring pipeline
+
+---
+
+## 🧱 Tech Stack
+
+**Frontend**
+- Next.js 16 (App Router)
+- React 19
+- Tailwind CSS v4
+
+**Backend**
+- Next.js API Route Handlers
+- Modular services:
+  - `skillExtractor`
+  - `scoringEngine`
+  - `suggestionGenerator`
+
+**AI**
+- Google Gemini API (`@google/generative-ai`)
+
+**Parsing**
+- `pdf2json`
+- `mammoth`
+
+**Database (Planned)**
+- Prisma ORM
+
+---
+
+## 🧠 System Flow
+
+Upload Resume
+↓
+Parse (PDF/DOCX)
+↓
+Extract Text
+↓
+Skill Extraction
+↓
+Job Description Matching
+↓
+ATS Scoring
+↓
+AI Suggestions
+↓
+Final Report
+
+---
+
+---
+
+## 📸 Demo
+
+### Input
+- Resume (PDF/DOCX)
+- Job Description
+
+### Output
+```json
+{
+  "score": 62,
+  "skillsMatched": ["JavaScript", "React", "CSS"],
+  "missingSkills": ["TypeScript", "Tailwind", "HTML"],
+  "suggestions": [
+    "Add measurable achievements",
+    "Improve project descriptions",
+    "Include missing skills"
+  ]
+}
+
+## 🛠️ Setup
+
+### Prerequisites
+- Node.js (v18+)
+- Gemini API Key
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
->>>>>>> 1209539 (Initial commit from Create Next App)
+git clone <your-repo-url>
+cd ai-resume-analyzer
+npm install
