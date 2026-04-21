@@ -1,0 +1,17 @@
+// Prisma schema for ResumeMind.
+// Database models will be added here when persistence features are implemented
+// (e.g., User, Analysis, Resume history).
+//
+// Run `npx prisma generate` after adding models.
+// Run `npx prisma migrate dev` to apply schema changes to the database.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // url is read from the DATABASE_URL environment variable in .env
+  url      = env("DATABASE_URL")
+}
